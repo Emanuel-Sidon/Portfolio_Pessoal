@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-emanuel-sidon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && npm run preview --",
+    "build": "node scripts/build.js",
+    "preview": "python3 -m http.server --bind 127.0.0.1 --directory dist",
+    "lint": "node --check script.js && node --check scripts/build.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

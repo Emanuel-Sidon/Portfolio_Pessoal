@@ -1,346 +1,743 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seu Nome | Portfólio</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-<base target="_blank">
-</head>
-<body>
-
-  <nav class="navbar" id="navbar">
-    <ul class="nav-links">
-      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-      <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
-      <li><a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-
-  <section class="section" id="home">
-    <div class="home-overlay"></div>
-    <div class="home-content">
-      <p class="home-greeting">Olá, eu sou o</p>
-      <h1 class="home-name">
-        EMANUEL<br>
-        <span>SIDON</span>
-      </h1>
-      <p class="home-title">Desenvolvedor Full Stack</p>
-      <div class="home-buttons">
-        <a href="#resume" class="btn btn-outline">Currículo</a>
-        <a href="#portfolio" class="btn btn-filled">Portfólio</a>
-      </div>
-    </div>
-    <div class="home-socials">
-      <a href="https://github.com/Emanuel-Sidon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/emanuel-sidon/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="https://wa.link/043fiq" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="about-overlay"></div>
-    <div class="about-container">
-      <div class="about-text">
-        <h2 class="section-title">ABOUT</h2>
-        <p class="about-email">emanuel-ferrera@hotmail.com</p>
-        <p class="about-description">
-          Analista de Dados e Automações focado no desenvolvimento de ferramentas
-          modernas e escaláveis. Com expertise na criação de interfaces integradas a
-          bancos de dados, foco no desenvolvimento de aplicações que automatizam rotinas
-          e facilitam a tomada de decisão. Apaixonado por tecnologia e por resolver
-          problemas logísticos e operacionais com código, utilizo minha visão técnica e de
-          negócios para entregar produtos que realmente fazem a diferença e geram impacto
-          real no dia a dia.
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Emanuel Sidon | Desenvolvimento web, análise de dados e automações</title>
+    <meta
+      name="description"
+      content="Conheça o portfólio de Emanuel Sidon, de Uberaba (MG). Explore conceitos de desenvolvimento web, análise de dados e automação e sua trajetória em controladoria."
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Emanuel Sidon | Portfólio" />
+    <meta
+      property="og:description"
+      content="Desenvolvimento web, dados e automações em Uberaba, MG. Conheça os projetos e a trajetória de Emanuel Sidon."
+    />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/styles/base.css" />
+    <link rel="stylesheet" href="./assets/styles/abertura.css" />
+    <link rel="stylesheet" href="./assets/styles/secoes.css" />
+    <link rel="stylesheet" href="./assets/styles/projetos.css" />
+    <link rel="stylesheet" href="./assets/styles/movimento.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="portfolio">
+      <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+      <div class="scroll-progress"></div>
+      <header class="site-header">
+        <a aria-label="Emanuel Sidon, início" class="wordmark" href="#inicio">
+          sidon<span>.</span>
+          <small> / portfolio</small>
+        </a>
+        <nav aria-label="Navegação principal" class="nav-links" id="menu-principal">
+          <a aria-current="location" class="active" href="#inicio">
+            <sup>01</sup>Início
+          </a>
+          <a href="#sobre">
+            <sup>02</sup>Sobre
+          </a>
+          <a href="#expertise">
+            <sup>03</sup>Expertise
+          </a>
+          <a href="#projetos">
+            <sup>04</sup>Projetos
+          </a>
+          <a href="#trajetoria">
+            <sup>05</sup>Trajetória
+          </a>
+        </nav>
+        <a class="header-contact" href="#contato">
+          Vamos conversar
+          <svg aria-hidden="true" class="icon" height="15" width="15">
+            <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+          </svg>
+        </a>
+        <button
+          aria-controls="menu-principal"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+          class="menu-button"
+        >
+          <svg aria-hidden="true" class="icon" height="24" width="24">
+            <use href="./assets/icons.svg#icone-menu"></use>
+          </svg>
+        </button>
+      </header>
+      <main id="conteudo" tabindex="-1">
+        <section class="hero section-shell" id="inicio" itemscope itemtype="https://schema.org/Person">
+          <meta itemprop="name" content="Emanuel Sidon" />
+          <div class="hero-topline">
+            <span class="eyebrow">
+              <span class="status-dot"></span>
+              DADOS, CÓDIGO &amp; POSSIBILIDADES
+            </span>
+            <span class="hero-coordinate">19°45′ S · 47°55′ W</span>
+          </div>
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <span class="hello">
+                <span class="code-mark">&lt;olá /&gt;</span>
+                Eu sou
+              </span>
+              <h1 aria-label="Emanuel Sidon">
+                <span class="name-line">Emanuel</span>
+                <span class="name-line name-outline">
+                  Sidon<span class="name-dot">.</span>
+                </span>
+              </h1>
+              <p class="hero-role">
+                Transformo
+                <em>ideias</em>
+                em código.
+                <br />
+                E
+                <em>dados</em>
+                em decisões.
+              </p>
+              <p class="hero-description">
+                Desenvolvimento web, análise de dados e automações.
+                <br class="desktop-break" />
+                Tecnologia com propósito. Soluções com impacto.
+              </p>
+              <div class="hero-actions">
+                <a class="button-primary" href="#projetos">
+                  Explore meu trabalho
+                  <svg aria-hidden="true" class="icon" height="18" width="18">
+                    <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                  </svg>
+                </a>
+                <a class="button-text" href="#sobre">
+                  Um pouco sobre mim
+                  <svg aria-hidden="true" class="icon" height="17" width="17">
+                    <use href="./assets/icons.svg#icone-arrow-right"></use>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="hero-art">
+              <div class="art-cross top-cross">+</div>
+              <div class="art-cross bottom-cross">+</div>
+              <span class="art-caption">ONDE AS IDEIAS GANHAM VIDA</span>
+              <div class="photo-frame">
+                <img
+                  alt="Retrato de Emanuel Sidon"
+                  class="base-photo" itemprop="image"
+                  decoding="async"
+                  fetchpriority="high"
+                  height="800"
+                  src="./assets/images/emanuel.webp"
+                  width="533"
+                />
+                <div aria-hidden="true" class="image-tiles"></div>
+                <div class="photo-shade"></div>
+                <span class="frame-index">ES / 01</span>
+                <span class="photo-label">
+                  <svg aria-hidden="true" class="icon" height="18" width="18">
+                    <use href="./assets/icons.svg#icone-code-xml"></use>
+                  </svg>
+                  Construindo o próximo passo
+                  <span class="small-dot"></span>
+                </span>
+              </div>
+              <div class="portrait-sticker">
+                <span>CODE.<br />CREATE.<br /><em>EVOLVE.</em></span>
+                <svg aria-hidden="true" class="icon" width="25" height="25">
+                  <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                </svg>
+              </div>
+              <div class="art-footer">
+                <span>
+                  <span class="status-dot"></span>
+                  IDEIAS EM MOVIMENTO
+                </span>
+                <span>EST. 2018</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <div class="social-links">
+              <a itemprop="sameAs" href="https://github.com/Emanuel-Sidon" rel="noopener noreferrer" target="_blank">
+                <svg aria-hidden="true" class="icon" height="16" width="16">
+                  <use href="./assets/icons.svg#icone-github"></use>
+                </svg>
+                GitHub
+                <svg aria-hidden="true" class="icon" height="12" width="12">
+                  <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/emanuel-sidon/"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <svg aria-hidden="true" class="icon" height="15" width="15">
+                  <use href="./assets/icons.svg#icone-linkedin"></use>
+                </svg>
+                LinkedIn
+                <svg aria-hidden="true" class="icon" height="12" width="12">
+                  <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                </svg>
+              </a>
+            </div>
+            <a class="scroll-cue" href="#sobre">
+              <span>ROLE PARA DESCOBRIR</span>
+              <svg aria-hidden="true" class="icon" height="16" width="16">
+                <use href="./assets/icons.svg#icone-arrow-down"></use>
+              </svg>
+            </a>
+            <span class="location">
+              <svg aria-hidden="true" class="icon" height="14" width="14">
+                <use href="./assets/icons.svg#icone-map-pin"></use>
+              </svg>
+              Uberaba, MG · Brasil
+            </span>
+          </div>
+        </section>
+        <div class="tech-ribbon">
+          <div class="ribbon-track">
+            <div aria-hidden="false" class="ribbon-group">
+              <span>DESENVOLVIMENTO WEB</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+              <span>ANÁLISE DE DADOS</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+              <span>AUTOMAÇÕES</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+              <span>SOLUÇÕES DIGITAIS</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+            </div>
+            <div aria-hidden="true" class="ribbon-group">
+              <span>DESENVOLVIMENTO WEB</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+              <span>ANÁLISE DE DADOS</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+              <span>AUTOMAÇÕES</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+              <span>SOLUÇÕES DIGITAIS</span>
+              <span aria-hidden="true" class="ribbon-star">✳</span>
+            </div>
+          </div>
+        </div>
+        <section class="section-shell about-section" id="sobre">
+          <div class="section-label reveal">
+            <span>01 / SOBRE MIM</span>
+            <span>MAIS QUE LINHAS DE CÓDIGO</span>
+          </div>
+          <div class="about-layout">
+            <div class="about-feature reveal">
+              <h2>
+                Curiosidade
+                <br />
+                que vira
+                <em>solução.</em>
+              </h2>
+              <figure class="monitor-card">
+                <div class="monitor-crop">
+                  <img
+                    alt="Monitores exibindo código na mesa de trabalho"
+                    decoding="async"
+                    height="591"
+                    loading="lazy"
+                    src="./assets/images/monitores.webp"
+                    width="1050"
+                  />
+                </div>
+                <span aria-hidden="true" class="monitor-star">*</span>
+              </figure>
+            </div>
+            <div class="about-copy reveal">
+              <p class="large-copy">
+                Na interseção entre
+                <strong>tecnologia e negócios</strong>, encontro novas formas de simplificar o complexo.
+              </p>
+              <p>
+                Sou Emanuel Sidon, analista de dados e automações e desenvolvedor web. Crio
+                interfaces integradas a bancos de dados e ferramentas que automatizam rotinas e
+                facilitam a tomada de decisão.
+              </p>
+              <p>
+                Minha vivência em operações e controladoria me ajuda a enxergar além do código:
+                entender o problema, conectar as informações e entregar algo que faça a diferença no
+                dia a dia.
+              </p>
+              <a class="inline-link" href="#trajetoria">
+                Conheça minha trajetória
+                <svg aria-hidden="true" class="icon" height="17" width="17">
+                  <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="about-notes reveal">
+            <span>
+              <svg aria-hidden="true" class="icon" height="17" width="17">
+                <use href="./assets/icons.svg#icone-map-pin"></use>
+              </svg>
+              De Uberaba para novas possibilidades
+            </span>
+            <span>
+              <svg aria-hidden="true" class="icon" height="17" width="17">
+                <use href="./assets/icons.svg#icone-coffee"></use>
+              </svg>
+              Fora do código: jiu-jitsu, games, livros e viagens
+            </span>
+          </div>
+        </section>
+        <section class="section-shell expertise-section" id="expertise">
+          <div class="section-label reveal">
+            <span>02 / EXPERTISE</span>
+            <span>O QUE EU LEVO PARA A MESA</span>
+          </div>
+          <div class="section-heading reveal">
+            <h2>
+              Ferramentas certas.
+              <br />
+              <em>Possibilidades infinitas.</em>
+            </h2>
+            <p>
+              Código, dados e visão de negócio.
+              <br />
+              Três perspectivas. Um mesmo propósito.
+            </p>
+          </div>
+          <div class="expertise-grid">
+            <article class="expertise-card reveal">
+              <div class="expertise-card-top">
+                <svg aria-hidden="true" class="icon" height="30" width="30">
+                  <use href="./assets/icons.svg#icone-code-xml"></use>
+                </svg>
+                <span>01</span>
+              </div>
+              <h3>Desenvolvimento web</h3>
+              <p>
+                Interfaces modernas e funcionais, conectadas a bancos de dados. Do primeiro desenho
+                à experiência na tela.
+              </p>
+              <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>SQL / NoSQL</span>
+                <span>Figma</span>
+              </div>
+            </article>
+            <article class="expertise-card reveal">
+              <div class="expertise-card-top">
+                <svg aria-hidden="true" class="icon" height="30" width="30">
+                  <use href="./assets/icons.svg#icone-chart-no-axes-combined"></use>
+                </svg>
+                <span>02</span>
+              </div>
+              <h3>Dados &amp; inteligência</h3>
+              <p>
+                Informações que fazem sentido. Análises, dashboards e relatórios para apoiar
+                decisões com clareza.
+              </p>
+              <div class="tags">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>Power BI</span>
+                <span>Excel</span>
+                <span>SAP</span>
+              </div>
+            </article>
+            <article class="expertise-card reveal">
+              <div class="expertise-card-top">
+                <svg aria-hidden="true" class="icon" height="30" width="30">
+                  <use href="./assets/icons.svg#icone-workflow"></use>
+                </svg>
+                <span>03</span>
+              </div>
+              <h3>Automações</h3>
+              <p>
+                Menos tarefas repetitivas, mais tempo para o que importa. Tecnologia aplicada a
+                processos logísticos e operacionais.
+              </p>
+              <div class="tags">
+                <span>Python</span>
+                <span>Processos</span>
+                <span>Integrações</span>
+                <span>Linux</span>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section-shell projects-section" id="projetos">
+          <div class="section-label reveal">
+            <span>03 / PROJETOS &amp; IDEIAS</span>
+            <span>DO PROBLEMA À POSSIBILIDADE</span>
+          </div>
+          <div class="section-heading reveal">
+            <h2>
+              Uma ideia.
+              <br />
+              <em>Muitas possibilidades.</em>
+            </h2>
+            <a
+              class="inline-link"
+              href="https://github.com/Emanuel-Sidon"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Explore meu GitHub
+              <svg aria-hidden="true" class="icon" height="17" width="17">
+                <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+              </svg>
+            </a>
+          </div>
+          <p class="concept-notice reveal">
+            Estudos visuais das minhas áreas de atuação. Conceitos ilustrativos, não projetos de
+            clientes.
+          </p>
+          <div class="project-grid">
+            <article class="project-card reveal analytics">
+              <div aria-hidden="true" class="project-visual">
+                <span class="concept-badge">CONCEITO / 01</span>
+                <div class="mock-dashboard">
+                  <div class="mock-sidebar">
+                    <span>
+                      insight
+                      <span class="orange-period">.</span>
+                    </span>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                  </div>
+                  <div class="dashboard-main">
+                    <span class="mock-label">
+                      Visão operacional
+                      <span>↗</span>
+                    </span>
+                    <div class="mock-metrics">
+                      <div>
+                        <small>Visão geral</small>
+                        <b>
+                          Dados
+                          <span>↗</span>
+                        </b>
+                      </div>
+                      <div>
+                        <small>Indicadores</small>
+                        <b>Insights</b>
+                      </div>
+                    </div>
+                    <div class="mock-chart">
+                      <span>Tendências &amp; desempenho</span>
+                      <div class="bars">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-details">
+                <span class="project-category">Dados &amp; BI</span>
+                <h3>
+                  <button
+                    aria-controls="detalhe-projeto"
+                    aria-haspopup="dialog"
+                    aria-label="Explorar conceito: Dados que contam histórias"
+                    class="project-action"
+                    type="button"
+                  >
+                    Dados que contam histórias
+                    <svg aria-hidden="true" class="icon" height="22" width="22">
+                      <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                    </svg>
+                  </button>
+                </h3>
+                <div class="project-tech">Power BI / SQL / Python</div>
+              </div>
+              <p class="project-description" hidden="">
+                Exploração visual de um painel de indicadores operacionais. Uma proposta de
+                interface para transformar informações em uma leitura clara, objetiva e acionável.
+              </p>
+            </article>
+            <article class="project-card reveal web">
+              <div aria-hidden="true" class="project-visual">
+                <span class="concept-badge">CONCEITO / 02</span>
+                <div class="mock-web">
+                  <div class="mock-web-nav">
+                    <b>
+                      studio
+                      <span>®</span>
+                    </b>
+                    <span>Ideias   Sobre   ↗</span>
+                  </div>
+                  <div class="mock-web-title">
+                    O simples
+                    <br />
+                    é
+                    <em>extraordinário.</em>
+                  </div>
+                  <span class="mock-web-pill">Explore possibilidades ↗</span>
+                  <div class="web-orbit"></div>
+                  <div class="web-orbit second"></div>
+                </div>
+              </div>
+              <div class="project-details">
+                <span class="project-category">Desenvolvimento web</span>
+                <h3>
+                  <button
+                    aria-controls="detalhe-projeto"
+                    aria-haspopup="dialog"
+                    aria-label="Explorar conceito: Do código à experiência"
+                    class="project-action"
+                    type="button"
+                  >
+                    Do código à experiência
+                    <svg aria-hidden="true" class="icon" height="22" width="22">
+                      <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                    </svg>
+                  </button>
+                </h3>
+                <div class="project-tech">HTML / CSS / JavaScript</div>
+              </div>
+              <p class="project-description" hidden="">
+                Exploração de uma interface web com foco em clareza, hierarquia visual e adaptação a
+                diferentes telas. Um conceito de apresentação, não um projeto de cliente.
+              </p>
+            </article>
+            <article class="project-card reveal automation">
+              <div aria-hidden="true" class="project-visual">
+                <span class="concept-badge">CONCEITO / 03</span>
+                <div class="mock-flow">
+                  <div class="flow-caption">
+                    workflow.py
+                    <span>●</span>
+                  </div>
+                  <div class="flow-node">
+                    <svg aria-hidden="true" class="icon" height="17" width="17">
+                      <use href="./assets/icons.svg#icone-code-xml"></use>
+                    </svg>
+                    <span>Conectar fontes</span>
+                    <small>01</small>
+                  </div>
+                  <span class="flow-connector"></span>
+                  <div class="flow-node">
+                    <svg aria-hidden="true" class="icon" height="17" width="17">
+                      <use href="./assets/icons.svg#icone-workflow"></use>
+                    </svg>
+                    <span>Transformar dados</span>
+                    <small>02</small>
+                  </div>
+                  <span class="flow-connector"></span>
+                  <div class="flow-node final-node">
+                    <svg aria-hidden="true" class="icon" height="17" width="17">
+                      <use href="./assets/icons.svg#icone-chart-no-axes-combined"></use>
+                    </svg>
+                    <span>Gerar informação</span>
+                    <small>✓</small>
+                  </div>
+                </div>
+              </div>
+              <div class="project-details">
+                <span class="project-category">Automações</span>
+                <h3>
+                  <button
+                    aria-controls="detalhe-projeto"
+                    aria-haspopup="dialog"
+                    aria-label="Explorar conceito: Menos rotina. Mais resultado."
+                    class="project-action"
+                    type="button"
+                  >
+                    Menos rotina. Mais resultado.
+                    <svg aria-hidden="true" class="icon" height="22" width="22">
+                      <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                    </svg>
+                  </button>
+                </h3>
+                <div class="project-tech">Python / SQL / Processos</div>
+              </div>
+              <p class="project-description" hidden="">
+                Exploração visual de um fluxo de automação: conectar fontes de dados, validar
+                informações e organizar a entrega. Conceito ilustrativo, sem resultados de negócio
+                atribuídos.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="section-shell journey-section" id="trajetoria">
+          <div class="section-label reveal">
+            <span>04 / TRAJETÓRIA</span>
+            <span>CADA PASSO CONTA</span>
+          </div>
+          <div class="journey-layout">
+            <div class="journey-intro reveal">
+              <h2>
+                Experiência real.
+                <br />
+                <em>Aprendizado constante.</em>
+              </h2>
+              <p>
+                A visão de quem entende a operação.
+                <br />
+                A curiosidade de quem nunca para de aprender.
+              </p>
+              <div class="language-list">
+                <span>
+                  Português
+                  <b>Nativo</b>
+                </span>
+                <span>
+                  Espanhol
+                  <b>Em desenvolvimento</b>
+                </span>
+                <span>
+                  Inglês
+                  <b>Em desenvolvimento</b>
+                </span>
+              </div>
+            </div>
+            <div class="journey-list">
+              <span class="eyebrow reveal">EXPERIÊNCIA PROFISSIONAL</span>
+              <article class="journey-item reveal">
+                <span>2016 — Atual</span>
+                <div>
+                  <h3>The Mosaic Company</h3>
+                  <p>Analista de Controladoria de Plantas</p>
+                </div>
+                <svg aria-hidden="true" class="icon" height="17" width="17">
+                  <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                </svg>
+              </article>
+              <article class="journey-item reveal">
+                <span>2018 — Atual</span>
+                <div>
+                  <h3>Freelancer</h3>
+                  <p>Desenvolvimento de sites e sistemas</p>
+                </div>
+                <svg aria-hidden="true" class="icon" height="17" width="17">
+                  <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                </svg>
+              </article>
+              <article class="journey-item reveal">
+                <span>2015</span>
+                <div>
+                  <h3>Yara Brasil S.A.</h3>
+                  <p>Auxiliar Administrativo</p>
+                </div>
+                <svg aria-hidden="true" class="icon" height="17" width="17">
+                  <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+                </svg>
+              </article>
+              <span class="eyebrow education-label reveal">FORMAÇÃO ACADÊMICA</span>
+              <article class="journey-item reveal">
+                <span>2023 — 2026</span>
+                <div>
+                  <h3>Tecnólogo em Banco de Dados</h3>
+                  <p>Centro Universitário Leonardo da Vinci</p>
+                </div>
+              </article>
+              <article class="journey-item reveal">
+                <span>Cursando</span>
+                <div>
+                  <h3>Gestão e Análise Estratégica de Dados</h3>
+                  <p>Pós-graduação · PUC Minas</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="section-shell contact-section" id="contato">
+          <div class="section-label reveal">
+            <span>05 / PRÓXIMO PASSO</span>
+            <span>BOAS CONVERSAS CRIAM POSSIBILIDADES</span>
+          </div>
+          <div class="contact-layout reveal">
+            <h2>
+              Vamos construir
+              <br />
+              <em>algo que importa?</em>
+            </h2>
+            <a
+              aria-label="Conversar com Emanuel no WhatsApp"
+              class="contact-circle"
+              href="https://wa.link/043fiq"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Conversar no WhatsApp
+              <svg aria-hidden="true" class="icon" height="20" width="20">
+                <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+              </svg>
+            </a>
+          </div>
+          <div class="contact-bottom reveal">
+            <p>
+              Tem uma ideia, um desafio ou só quer trocar uma ideia?
+              <br />
+              Minha próxima boa conversa pode ser com você.
+            </p>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer section-shell">
+        <a class="wordmark" href="#inicio">
+          sidon<span>.</span>
+        </a>
+        <span>
+          ©
+          <time>2026</time>
+          Emanuel Sidon · Feito com propósito.
+        </span>
+        <div>
+          <button aria-pressed="false" id="alternar-movimento">Pausar animações</button>
+          <button aria-label="Repetir animação de entrada" id="repetir-entrada">
+            <svg aria-hidden="true" class="icon" height="14" width="14">
+              <use href="./assets/icons.svg#icone-rotate-ccw"></use>
+            </svg>
+          </button>
+          <a aria-label="Voltar ao início" href="#inicio">
+            <svg aria-hidden="true" class="icon" height="17" width="17">
+              <use href="./assets/icons.svg#icone-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </footer>
+      <dialog
+        aria-describedby="descricao-conceito"
+        aria-labelledby="titulo-conceito"
+        class="concept-dialog"
+        id="detalhe-projeto"
+      >
+        <form method="dialog">
+          <button aria-label="Fechar detalhes" autofocus="">×</button>
+        </form>
+        <span class="eyebrow">EXPLORAÇÃO VISUAL · CONCEITO</span>
+        <h2 id="titulo-conceito"></h2>
+        <p id="descricao-conceito"></p>
+        <div class="tags"></div>
+        <p class="dialog-note">
+          Esta apresentação ilustra uma área de atuação. Para conhecer meus repositórios e trabalhos
+          publicados, visite meu GitHub.
         </p>
-        <div class="about-location">
-          <i class="fas fa-map-marker-alt"></i>
-          <span>Uberaba, MG — Brasil</span>
-        </div>
-      </div>
-        <div class="about-photo">
-            <img src="My_Picture.jpg" alt="My Picture">
-        </div>
-      </div>
+        <a
+          class="button-primary"
+          href="https://github.com/Emanuel-Sidon"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Visitar GitHub ↗
+        </a>
+      </dialog>
     </div>
-  </section>
-
-  <section class="section" id="resume">
-    <div class="resume-overlay"></div>
-    <div class="resume-container">
-      <div class="resume-col">
-        <h3 class="resume-col-title">HABILIDADES TÉCNICAS</h3>
-        <div class="skill-list">
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon html"><i class="fab fa-html5"></i></span> HTML</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon css"><i class="fab fa-css3-alt"></i></span> CSS</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon js"><i class="fab fa-js"></i></span> JavaScript</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon python"><i class="fab fa-python"></i></span> Python</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon sql"><i class="fas fa-database"></i></span> SQL / NoSQL</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon powerbi"><i class="fas fa-chart-pie"></i></span> Power BI</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon linux"><i class="fab fa-linux"></i></span> Linux</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon excel"><i class="fas fa-file-excel"></i></span> Excel</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon sap"><i class="fas fa-building"></i></span> SAP</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label"><span class="skill-icon figma"><i class="fab fa-figma"></i></span> Figma</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="63"></div></div>
-          </div>
-        </div>
-
-        <h3 class="resume-col-title">IDIOMAS</h3>
-        <div class="skill-list">
-          <div class="skill-item">
-            <div class="skill-label">Português</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="100"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label">Espanhol</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="40"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-label">Inglês</div>
-            <div class="skill-bar"><div class="skill-fill" data-width="29"></div></div>
-          </div>
-        </div>
-
-        <h3 class="resume-col-title">SOFT SKILLS</h3>
-        <p class="soft-skills-text">Trabalho em Equipe · Comunicação · Liderança · Resolução de Problemas · Raciocínio lógico e forte capacidade analítica · Gerenciamento de tempo</p>
-      </div>
-
-      <div class="resume-col">
-        <h3 class="resume-col-title">EXPERIÊNCIA</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">2016 – Atual</div>
-            <div class="timeline-content">
-              <h4>THE MOSAIC COMPANY</h4>
-              <p>Analista de Controladoria de Plantas</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">2018 – Atual</div>
-            <div class="timeline-content">
-              <h4>FREELANCER</h4>
-              <p>Desenvolvimento de Sites e Sistemas</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">2015 – 2015
-            </div>
-            <div class="timeline-content">
-              <h4>YARA BRASIL S.A</h4>
-              <p>Auxiliar Administrativo</p>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="resume-col-title">EDUCAÇÃO</h3>
-        <div class="education-item">
-          <h4>Tecnólogo em Banco de Dados</h4>
-          <p>Centro Universitário Leonardo da Vinci — 2023 a 2026</p>
-        </div>
-        <div class="education-item">
-          <h4>Pós-Graduação em Gestão e Análise Estratégica de Dados</h4>
-          <p>PUC Minas — Cursando</p>
-        </div>
-      </div>
-
-      <div class="resume-col">
-        <h3 class="resume-col-title">O QUE POSSO FAZER?</h3>
-        <ul class="can-do-list">
-          <li>Desenvolvimento Web</li>
-          <li>Modelagem e Consultas SQL</li>
-          <li>Dashboards e Relatórios no Power BI</li>
-          <li>Análise e Visualização de Dados com Python</li>
-          <li>Automação de Tarefas e Processos</li>
-        </ul>
-
-        <h3 class="resume-col-title">DESIGN SKILLS</h3>
-        <ul class="can-do-list">
-          <li>UI/UX Design · Figma</li>
-          <li>Prototipagem · Wireframe</li>
-          <li>Design Responsivo</li>
-          <li>Identidade Visual</li>
-        </ul>
-
-        <h3 class="resume-col-title">HOBBIES & INTERESSES</h3>
-        <div class="hobbies-grid">
-          <div class="hobby-item">
-            <img width="48" height="48" src="https://img.icons8.com/fluency/48/ps-controller.png" alt="ps-controller"/>
-            <span>Games</span>
-          </div>
-          <div class="hobby-item">
-            <img width="48" height="48" src="https://img.icons8.com/emoji/48/martial-arts-uniform-emoji.png" alt="martial-arts-uniform-emoji"/>
-            <span>Jiu Jitsu</span>
-          </div>
-          <div class="hobby-item">
-            <img width="48" height="48" src="https://img.icons8.com/fluency/48/books.png" alt="books"/>
-            <span>Leitura</span>
-          </div>
-          <div class="hobby-item">
-            <img width="50" height="50" src="https://img.icons8.com/3d-fluency/50/airplane-take-off.png" alt="airplane-take-off"/>
-            <span>Viagens</span>
-          </div>
-          <div class="hobby-item">
-            <img width="48" height="48" src="https://img.icons8.com/lollipop/48/music.png" alt="music"/>
-            <span>Música</span>
-          </div>
-          <div class="hobby-item">
-            <img width="64" height="64" src="https://img.icons8.com/nolan/64/code--v2.png" alt="code--v2"/>
-            <span>Codar</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="portfolio">
-    <div class="portfolio-overlay"></div>
-    <div class="portfolio-container">
-      <h2 class="section-title">PORTFÓLIO</h2>
-      <p class="portfolio-subtitle">Alguns dos meus projetos mais recentes</p>
-
-      <div class="portfolio-filters">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="mobile">Mobile</button>
-        <button class="filter-btn" data-filter="design">Design</button>
-      </div>
-
-      <div class="portfolio-grid">
-        <div class="portfolio-card" data-category="web">
-          <div class="card-image">
-            <div class="card-placeholder"><i class="fas fa-globe"></i></div>
-          </div>
-          <div class="card-overlay">
-            <h4>Projeto Web 01</h4>
-            <p>React · Node.js · MongoDB</p>
-            <div class="card-links">
-              <a href="#" aria-label="Ver demo"><i class="fas fa-eye"></i></a>
-              <a href="#" aria-label="Ver código"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="portfolio-card" data-category="mobile">
-          <div class="card-image">
-            <div class="card-placeholder"><i class="fas fa-mobile-alt"></i></div>
-          </div>
-          <div class="card-overlay">
-            <h4>App Mobile 01</h4>
-            <p>React Native · Firebase</p>
-            <div class="card-links">
-              <a href="#" aria-label="Ver demo"><i class="fas fa-eye"></i></a>
-              <a href="#" aria-label="Ver código"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="portfolio-card" data-category="design">
-          <div class="card-image">
-            <div class="card-placeholder"><i class="fas fa-paint-brush"></i></div>
-          </div>
-          <div class="card-overlay">
-            <h4>Design UI/UX 01</h4>
-            <p>Figma · Adobe XD</p>
-            <div class="card-links">
-              <a href="#" aria-label="Ver demo"><i class="fas fa-eye"></i></a>
-              <a href="#" aria-label="Ver código"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="portfolio-card" data-category="web">
-          <div class="card-image">
-            <div class="card-placeholder"><i class="fas fa-shopping-cart"></i></div>
-          </div>
-          <div class="card-overlay">
-            <h4>E-commerce</h4>
-            <p>Next.js · Stripe · PostgreSQL</p>
-            <div class="card-links">
-              <a href="#" aria-label="Ver demo"><i class="fas fa-eye"></i></a>
-              <a href="#" aria-label="Ver código"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="portfolio-card" data-category="web">
-          <div class="card-image">
-            <div class="card-placeholder"><i class="fas fa-chart-line"></i></div>
-          </div>
-          <div class="card-overlay">
-            <h4>Dashboard Analytics</h4>
-            <p>Vue.js · Chart.js · REST API</p>
-            <div class="card-links">
-              <a href="#" aria-label="Ver demo"><i class="fas fa-eye"></i></a>
-              <a href="#" aria-label="Ver código"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="portfolio-card" data-category="mobile">
-          <div class="card-image">
-            <div class="card-placeholder"><i class="fas fa-utensils"></i></div>
-          </div>
-          <div class="card-overlay">
-            <h4>App de Delivery</h4>
-            <p>React Native · Node.js</p>
-            <div class="card-links">
-              <a href="#" aria-label="Ver demo"><i class="fas fa-eye"></i></a>
-              <a href="#" aria-label="Ver código"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>Desenvolvido com muito <img width="22" height="22" src="https://img.icons8.com/nolan/64/coffee-to-go.png" alt="coffee-to-go"/> por <strong>Emanuel Sidon</strong> — <span id="year"></span></p>
-    <div class="footer-socials">
-      <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+  </body>
 </html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.dist-*/
+backup/
+Previa-Portfolio-Sidon.html
+Revisao-UX-UI.docx
+.~lock.*#
+previas-de-cor/
